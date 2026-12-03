@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Planner | Tasks</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <aside class="sidebar glass">
+                          <img src="WhatsApp Image 2026-12-02 at 11.45.03 PM.jpeg" alt="Student Planner Logo" class="logo">
+
+            <nav>
+                <a href="index.html">🏠 Home</a>
+                <a href="tasks.html" class="active">📋 Tasks</a>
+                <a href="timetable.html">📅 Timetable</a>
+            </nav>
+
+            <button class="logout-btn" onclick="logout()">
+                Logout ↗
+            </button>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar glass">
+                <h2>My Tasks</h2>
+                <span>Manage your daily work</span>
+            </header>
+
+            <section class="content-card glass">
+
+                <h2>Add New Task</h2>
+
+                <form id="taskForm" class="task-form">
+
+                    <input type="text" id="taskTitle"
+                        placeholder="Enter task title" required>
+
+                    <input type="text" id="taskDescription"
+                        placeholder="Enter description">
+
+                    <input type="date" id="taskDate" required>
+
+                    <button type="submit" class="btn">
+                        + Add Task
+                    </button>
+
+                </form>
+
+            </section>
+
+            <section class="content-card glass">
+                <h2>My Task List</h2>
+
+                <div id="taskList"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

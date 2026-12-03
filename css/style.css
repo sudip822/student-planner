@@ -1,0 +1,1414 @@
+/* =========================================================
+   STUDENT PLANNER — TEAM FAAHHH!!!
+   BLACK / BLOOD RED / WHITE — LIQUID GLASS EDITION
+   Replace the contents of css/style.css with this file.
+========================================================= */
+
+/* 1. DESIGN TOKENS */
+:root {
+    color-scheme: dark;
+
+    --black: #030303;
+    --black-soft: #090909;
+    --charcoal: #111111;
+    --red: #b30810;
+    --red-bright: #f01822;
+    --red-deep: #69040a;
+    --white: #f7f7f7;
+    --muted: #b6b6b6;
+
+    --glass-bg: rgba(255, 255, 255, 0.055);
+    --glass-bg-strong: rgba(20, 20, 20, 0.68);
+    --glass-border: rgba(255, 255, 255, 0.16);
+    --glass-highlight: rgba(255, 255, 255, 0.28);
+
+    --red-glow: 0 0 24px rgba(240, 24, 34, 0.22);
+    --deep-shadow: 0 18px 55px rgba(0, 0, 0, 0.48);
+    --radius: 18px;
+}
+
+/* 2. RESET + PAGE BACKGROUND */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    color: var(--white);
+    background:
+        radial-gradient(ellipse at 12% 12%, rgba(179, 8, 16, 0.22), transparent 34%),
+        radial-gradient(ellipse at 88% 78%, rgba(240, 24, 34, 0.13), transparent 32%),
+        radial-gradient(ellipse at 50% 110%, rgba(255, 255, 255, 0.055), transparent 38%),
+        linear-gradient(135deg, #020202 0%, #101010 48%, #030303 100%);
+    background-attachment: fixed;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.16;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0,
+            transparent 3px,
+            rgba(255, 255, 255, 0.018) 4px
+        );
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    color: inherit;
+}
+
+/* 3. LIQUID GLASS SURFACE
+   Works on .glass, sidebar, cards, topbar and login panel. */
+.glass {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.105),
+            rgba(255, 255, 255, 0.025) 42%,
+            rgba(179, 8, 16, 0.055)
+        ),
+        var(--glass-bg-strong);
+    border: 1px solid var(--glass-border);
+    border-top-color: rgba(255, 255, 255, 0.30);
+    border-left-color: rgba(255, 255, 255, 0.20);
+    -webkit-backdrop-filter: blur(24px) saturate(155%);
+    backdrop-filter: blur(24px) saturate(155%);
+    box-shadow:
+        var(--deep-shadow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.035);
+    border-radius: var(--radius);
+    transition:
+        border-color 220ms ease,
+        box-shadow 220ms ease,
+        transform 220ms ease,
+        background 220ms ease;
+}
+
+/* Reflective liquid-glass highlight */
+.glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    background:
+        linear-gradient(
+            118deg,
+            rgba(255, 255, 255, 0.16) 0%,
+            rgba(255, 255, 255, 0.035) 18%,
+            transparent 38%,
+            transparent 72%,
+            rgba(240, 24, 34, 0.075) 100%
+        );
+    opacity: 0.8;
+}
+
+/* Soft inner edge */
+.glass::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: calc(var(--radius) - 1px);
+    border: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+.glass:hover {
+    border-color: rgba(240, 24, 34, 0.42);
+    box-shadow:
+        var(--deep-shadow),
+        0 0 26px rgba(179, 8, 16, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+/* 4. LOGIN PAGE */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 430px;
+    padding: 42px 36px;
+    text-align: center;
+    border-top: 2px solid rgba(240, 24, 34, 0.8);
+}
+
+.logo {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 24px;
+    display: grid;
+    place-items: center;
+    border-radius: 20px;
+    color: #fff;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    background: linear-gradient(145deg, #f01822, #79040a);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow:
+        0 10px 30px rgba(179, 8, 16, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.login-container h1 {
+    margin-bottom: 10px;
+    font-size: clamp(25px, 5vw, 32px);
+    letter-spacing: -0.7px;
+}
+
+.login-container > p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 19px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #eeeeee;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* 5. INPUTS + SELECTS */
+input,
+select {
+    width: 100%;
+    min-height: 46px;
+    padding: 13px 14px;
+    color: var(--white);
+    background: rgba(0, 0, 0, 0.34);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 11px;
+    outline: none;
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        background 180ms ease;
+}
+
+input::placeholder {
+    color: #858585;
+}
+.password-container {
+    display: flex;
+}
+input:focus,
+select:focus {
+    background: rgba(0, 0, 0, 0.52);
+    border-color: rgba(240, 24, 34, 0.85);
+    box-shadow:
+        0 0 0 3px rgba(240, 24, 34, 0.12),
+        0 0 18px rgba(179, 8, 16, 0.13);
+}
+
+select option {
+    color: #fff;
+    background: #151515;
+}
+
+input[type="date"],
+input[type="time"] {
+    color-scheme: dark;
+}
+
+input[type="checkbox"] {
+    width: auto;
+    min-height: auto;
+    accent-color: var(--red-bright);
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0 18px;
+    color: var(--muted);
+    text-align: left;
+    font-size: 14px;
+}
+
+.remember label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 6. BUTTON SYSTEM */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 12px 21px;
+    color: #fff;
+    font-weight: 750;
+    letter-spacing: 0.2px;
+    background: linear-gradient(135deg, #ed1721, #97060d 72%);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 11px;
+    box-shadow:
+        0 8px 22px rgba(179, 8, 16, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    cursor: pointer;
+    transition:
+        transform 180ms ease,
+        filter 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.btn:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+    box-shadow:
+        0 10px 28px rgba(240, 24, 34, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+#loginForm .btn {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.login-footer {
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#loginMessage {
+    margin-top: 14px;
+    color: #ff6269;
+    font-size: 14px;
+}
+
+/* 7. APP LAYOUT */
+.app-layout {
+    display: flex;
+    gap: 20px;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.sidebar {
+    width: 245px;
+    flex: 0 0 245px;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 18px;
+    border-left: 2px solid rgba(240, 24, 34, 0.78);
+}
+
+.sidebar h2 {
+    margin: 2px 0 38px;
+    color: var(--red-bright);
+    font-size: 35px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow: 0 0 22px rgba(240, 24, 34, 0.35);
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar nav a {
+    display: block;
+    padding: 14px 15px;
+    color: #c5c5c5;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    transition: 180ms ease;
+}
+
+.sidebar nav a:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.065);
+    border-color: rgba(255, 255, 255, 0.09);
+    transform: translateX(3px);
+}
+
+.sidebar nav a.active {
+    color: #fff;
+    background: linear-gradient(
+        110deg,
+        rgba(179, 8, 16, 0.78),
+        rgba(105, 4, 10, 0.48)
+    );
+    border-color: rgba(240, 24, 34, 0.42);
+    box-shadow:
+        0 7px 22px rgba(179, 8, 16, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.logout-btn {
+    width: 100%;
+    margin-top: auto;
+    padding: 13px;
+    color: #fff;
+    background: rgba(179, 8, 16, 0.16);
+    border: 1px solid rgba(240, 24, 34, 0.48);
+    border-radius: 11px;
+    cursor: pointer;
+    transition: 180ms ease;
+}
+
+.logout-btn:hover {
+    background: var(--red);
+    box-shadow: var(--red-glow);
+}
+
+/* 8. MAIN CONTENT + TOP BAR */
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 21px 25px;
+    border-bottom: 2px solid rgba(240, 24, 34, 0.58);
+}
+
+.topbar h2 {
+    font-size: 22px;
+}
+
+.topbar span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.welcome {
+    margin-bottom: 23px;
+    padding: 34px;
+    background:
+        linear-gradient(
+            115deg,
+            rgba(179, 8, 16, 0.25),
+            rgba(255, 255, 255, 0.035) 58%,
+            rgba(0, 0, 0, 0.22)
+        ),
+        rgba(15, 15, 15, 0.60);
+    border-left: 3px solid var(--red-bright);
+}
+
+.welcome h1 {
+    margin-bottom: 10px;
+    font-size: clamp(24px, 4vw, 32px);
+}
+
+.welcome p {
+    color: #c0c0c0;
+}
+
+/* 9. DASHBOARD STATISTICS */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 23px;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    padding: 25px;
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    width: 115px;
+    height: 115px;
+    right: -38px;
+    bottom: -48px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(240, 24, 34, 0.22),
+        rgba(240, 24, 34, 0)
+    );
+    pointer-events: none;
+}
+
+.stat-card h3 {
+    margin-bottom: 16px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.stat-card h1 {
+    color: #ff3039;
+    font-size: 38px;
+    font-weight: 800;
+    text-shadow: 0 0 20px rgba(240, 24, 34, 0.18);
+}
+
+/* 10. CONTENT PANELS */
+.content-card {
+    margin-bottom: 23px;
+    padding: 25px;
+}
+
+.content-card h2 {
+    margin-bottom: 19px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+    font-size: 20px;
+}
+
+.quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.secondary-btn {
+    color: #f5f5f5;
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.19);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+.secondary-btn:hover {
+    background: rgba(179, 8, 16, 0.42);
+}
+
+/* 11. TASK FORM */
+.task-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.task-form button {
+    grid-column: 1 / -1;
+}
+
+/* 12. TASK ITEMS */
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 13px;
+    padding: 17px;
+    background:
+        linear-gradient(
+            115deg,
+            rgba(255, 255, 255, 0.065),
+            rgba(255, 255, 255, 0.018)
+        ),
+        rgba(0, 0, 0, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-left: 3px solid var(--red);
+    border-radius: 13px;
+    transition: 180ms ease;
+}
+
+.task-item:hover {
+    border-color: rgba(240, 24, 34, 0.48);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+}
+
+.task-item.completed {
+    opacity: 0.62;
+}
+
+.task-item.completed .task-info h3 {
+    text-decoration: line-through;
+}
+
+.task-info h3 {
+    margin-bottom: 7px;
+    color: #fff;
+}
+
+.task-info p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.task-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.task-actions button {
+    padding: 9px 12px;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 180ms ease;
+}
+
+.complete-btn {
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.complete-btn:hover {
+    background: rgba(255, 255, 255, 0.19);
+}
+
+.delete-btn {
+    background: #a70810;
+}
+
+.delete-btn:hover {
+    background: #ed1721;
+}
+
+/* 13. TIMETABLE */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    min-width: 550px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+th {
+    color: #ff5960;
+    background: rgba(179, 8, 16, 0.17);
+    font-size: 13px;
+    letter-spacing: 0.3px;
+}
+
+td {
+    color: #e4e4e4;
+    font-size: 14px;
+}
+
+tbody tr {
+    transition: background 160ms ease;
+}
+
+tbody tr:hover {
+    background: rgba(240, 24, 34, 0.065);
+}
+
+td button {
+    padding: 8px 11px;
+    color: #fff;
+    background: #a70810;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+td button:hover {
+    background: #ed1721;
+}
+
+/* 14. SCROLLBAR */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #79060c;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ed1721;
+}
+
+/* 15. RESPONSIVE DESIGN */
+@media (max-width: 850px) {
+    .app-layout {
+        flex-direction: column;
+        padding: 14px;
+    }
+
+    .sidebar {
+        width: 100%;
+        flex: auto;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 18px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar nav a {
+        padding: 11px 12px;
+    }
+
+    .logout-btn {
+        margin-top: 18px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .login-container {
+        padding: 30px 21px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .task-form {
+        grid-template-columns: 1fr;
+    }
+
+    .task-form button {
+        grid-column: auto;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .welcome {
+        padding: 24px;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+    .task-actions {
+        width: 100%;
+    }
+
+    .task-actions button {
+        flex: 1;
+    }
+}
+
+/* 16. ACCESSIBILITY: REDUCE MOTION */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* 17. FALLBACK FOR BROWSERS WITHOUT BACKDROP FILTER */
+@supports not ((backdrop-filter: blur(10px)) or
+               (-webkit-backdrop-filter: blur(10px))) {
+    .glass {
+        background: rgba(17, 17, 17, 0.96);
+    }
+}
+
+
+/* =========================================================
+   18. INTERACTIVE TOUCH + MICRO-INTERACTION EFFECTS
+   Adds tactile feedback for mouse, keyboard and touch screens.
+========================================================= */
+
+/* Smooth interaction defaults */
+button,
+.btn,
+.sidebar nav a,
+.task-item,
+.stat-card,
+.content-card,
+.welcome {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+/* Buttons: glow + press feedback */
+button,
+.btn {
+    position: relative;
+    overflow: hidden;
+    transform: translateZ(0);
+}
+
+button:active,
+.btn:active {
+    transform: scale(0.96);
+    filter: brightness(1.18);
+    box-shadow:
+        0 3px 12px rgba(240, 24, 34, 0.28),
+        inset 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+/* Soft light sweep when a button is hovered */
+.btn::after {
+    content: "";
+    position: absolute;
+    top: -60%;
+    left: -75%;
+    width: 45%;
+    height: 220%;
+    pointer-events: none;
+    transform: rotate(24deg);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.25),
+        transparent
+    );
+    transition: left 550ms ease;
+}
+
+.btn:hover::after {
+    left: 140%;
+}
+
+/* Glass panels gently lift on hover */
+@media (hover: hover) and (pointer: fine) {
+    .stat-card:hover,
+    .content-card:hover,
+    .welcome:hover {
+        transform: translateY(-3px);
+        border-color: rgba(240, 24, 34, 0.38);
+        box-shadow:
+            var(--deep-shadow),
+            0 0 25px rgba(240, 24, 34, 0.10),
+            inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    }
+
+    .task-item:hover {
+        transform: translateX(3px);
+    }
+}
+
+/* Touchscreens: visible press state instead of hover-only effects */
+@media (hover: none), (pointer: coarse) {
+    .stat-card,
+    .content-card,
+    .welcome,
+    .task-item,
+    .sidebar nav a,
+    .btn,
+    button {
+        transition:
+            transform 140ms ease,
+            background-color 140ms ease,
+            border-color 140ms ease,
+            box-shadow 140ms ease,
+            filter 140ms ease;
+    }
+
+    .stat-card:active,
+    .content-card:active,
+    .welcome:active,
+    .task-item:active {
+        transform: scale(0.985);
+        border-color: rgba(240, 24, 34, 0.55);
+        box-shadow:
+            0 8px 24px rgba(0, 0, 0, 0.38),
+            0 0 18px rgba(240, 24, 34, 0.12);
+    }
+
+    .sidebar nav a:active {
+        transform: scale(0.97);
+        background: rgba(179, 8, 16, 0.32);
+        border-color: rgba(240, 24, 34, 0.35);
+    }
+
+    .btn:active,
+    button:active {
+        transform: scale(0.95);
+        filter: brightness(1.2);
+    }
+}
+
+/* Keyboard accessibility: clear focus ring */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--red-bright);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px rgba(240, 24, 34, 0.14);
+}
+
+/* Optional subtle pulse for the primary action */
+@keyframes redPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 rgba(240, 24, 34, 0);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(240, 24, 34, 0.20);
+    }
+}
+
+.btn.primary-pulse {
+    animation: redPulse 2.8s ease-in-out infinite;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .btn.primary-pulse {
+        animation: none;
+    }
+
+    .btn::after {
+        display: none;
+    }
+}
+
+
+/* =========================================================
+   19. EXTRA ATTRACTION LAYER — TOUCH POINTS & MICRO-ANIMATIONS
+   CSS-only effects: tap ripple, animated borders, glow,
+   navigation markers, input lighting and glass highlights.
+========================================================= */
+
+/* Ambient red light behind the interface */
+body::after {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 18% 42%,
+            rgba(240, 24, 34, 0.105), transparent 21%),
+        radial-gradient(circle at 82% 18%,
+            rgba(179, 8, 16, 0.10), transparent 20%),
+        radial-gradient(circle at 70% 85%,
+            rgba(240, 24, 34, 0.075), transparent 24%);
+    animation: ambientDrift 18s ease-in-out infinite alternate;
+}
+
+@keyframes ambientDrift {
+    from { transform: translate3d(-1%, -1%, 0) scale(1); }
+    to   { transform: translate3d(1.5%, 1%, 0) scale(1.06); }
+}
+
+/* Glass panels get a moving reflective sheen on hover */
+@media (hover: hover) and (pointer: fine) {
+    .glass {
+        background-size: 180% 180%;
+    }
+
+    .glass:hover {
+        background-position: 100% 0;
+    }
+}
+
+/* Animated red edge on important cards */
+.stat-card,
+.welcome,
+.login-container {
+    position: relative;
+}
+
+.stat-card::after {
+    transition: opacity 220ms ease, transform 350ms ease;
+}
+
+.stat-card:hover::after {
+    opacity: 1;
+    transform: scale(1.35);
+}
+
+/* Small red indicator for the active sidebar link */
+.sidebar nav a {
+    position: relative;
+    overflow: hidden;
+}
+
+.sidebar nav a.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 20%;
+    bottom: 20%;
+    width: 3px;
+    border-radius: 0 5px 5px 0;
+    background: #ffffff;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
+}
+
+/* Navigation touch feedback */
+.sidebar nav a:active {
+    transform: scale(0.965);
+    background: rgba(240, 24, 34, 0.24);
+}
+
+/* Button tap ripple — centered flash that expands */
+.btn,
+button,
+.logout-btn,
+.task-actions button {
+    isolation: isolate;
+}
+
+.btn:active::before,
+button:active::before,
+.logout-btn:active::before,
+.task-actions button:active::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 18px;
+    height: 18px;
+    left: 50%;
+    top: 50%;
+    border-radius: 50%;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.42);
+    transform: translate(-50%, -50%) scale(0);
+    animation: tapRipple 480ms ease-out;
+}
+
+@keyframes tapRipple {
+    0% {
+        opacity: 0.65;
+        transform: translate(-50%, -50%) scale(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(13);
+    }
+}
+
+/* More expressive hover and press states for action buttons */
+.complete-btn:hover,
+.delete-btn:hover,
+td button:hover,
+.logout-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(240, 24, 34, 0.20);
+}
+
+.complete-btn:active,
+.delete-btn:active,
+td button:active,
+.logout-btn:active {
+    transform: scale(0.94);
+}
+
+/* Focus lighting for form controls */
+.form-group input,
+.task-form input,
+.task-form select {
+    transition:
+        border-color 200ms ease,
+        box-shadow 200ms ease,
+        background 200ms ease,
+        transform 200ms ease;
+}
+
+.form-group input:focus,
+.task-form input:focus,
+.task-form select:focus {
+    transform: translateY(-1px);
+    box-shadow:
+        0 0 0 3px rgba(240, 24, 34, 0.13),
+        0 0 22px rgba(240, 24, 34, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Highlight a task when it is touched or selected */
+.task-item:active {
+    transform: scale(0.985);
+    border-left-color: #ff454d;
+    box-shadow:
+        0 0 0 1px rgba(240, 24, 34, 0.18),
+        0 10px 28px rgba(0, 0, 0, 0.30);
+}
+
+/* Quick-action buttons get a soft red halo */
+.quick-actions .btn:hover {
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.08),
+        0 0 28px rgba(240, 24, 34, 0.28);
+}
+
+/* A tiny animated highlight on dashboard numbers */
+.stat-card h1 {
+    transition: color 220ms ease, text-shadow 220ms ease;
+}
+
+.stat-card:hover h1 {
+    color: #ff555c;
+    text-shadow:
+        0 0 9px rgba(240, 24, 34, 0.45),
+        0 0 24px rgba(240, 24, 34, 0.20);
+}
+
+/* Table rows respond smoothly to pointer or touch */
+tbody tr {
+    transition:
+        background 180ms ease,
+        transform 180ms ease;
+}
+
+tbody tr:active {
+    background: rgba(240, 24, 34, 0.13);
+}
+
+/* Slight animated entrance for page content */
+@keyframes softRise {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.main-content > .topbar,
+.main-content > .welcome,
+.main-content > .stats-grid,
+.main-content > .content-card {
+    animation: softRise 420ms ease both;
+}
+
+.main-content > :nth-child(2) { animation-delay: 45ms; }
+.main-content > :nth-child(3) { animation-delay: 90ms; }
+.main-content > :nth-child(4) { animation-delay: 135ms; }
+
+/* Mobile: stronger tactile feedback without hover dependence */
+@media (hover: none), (pointer: coarse) {
+    .btn,
+    button,
+    .logout-btn,
+    .task-actions button,
+    .sidebar nav a {
+        min-height: 44px;
+    }
+
+    .btn:active,
+    button:active,
+    .logout-btn:active,
+    .task-actions button:active {
+        filter: brightness(1.22);
+        box-shadow: 0 0 22px rgba(240, 24, 34, 0.28);
+    }
+
+    .glass:active {
+        border-color: rgba(240, 24, 34, 0.48);
+    }
+}
+
+/* Motion safety: disable decorative movement when requested */
+@media (prefers-reduced-motion: reduce) {
+    body::after,
+    .main-content > .topbar,
+    .main-content > .welcome,
+    .main-content > .stats-grid,
+    .main-content > .content-card {
+        animation: none !important;
+    }
+
+    .btn:active::before,
+    button:active::before,
+    .logout-btn:active::before,
+    .task-actions button:active::before {
+        animation: none !important;
+    }
+}
+
+/* ==========================================
+   TEAM FAAHHH!!! - PREMIUM TEXT EFFECTS
+========================================== */
+
+/* TYPEWRITER EFFECT */
+.typing-effect {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid #f01822;
+    animation:
+        typing 2.5s steps(30, end),
+        cursorBlink 0.7s step-end infinite;
+}
+
+@keyframes typing {
+    from { max-width: 0; }
+    to { max-width: 100%; }
+}
+
+@keyframes cursorBlink {
+    50% { border-color: transparent; }
+}
+
+/* RED-WHITE GRADIENT TEXT */
+.gradient-text {
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #ff3039,
+        #ffffff,
+        #ae080b
+    );
+    background-size: 300% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientMove 4s linear infinite;
+}
+
+@keyframes gradientMove {
+    to { background-position: 300% center; }
+}
+
+/* PREMIUM RED NEON GLOW */
+.text-glow {
+    color: #ffffff;
+    text-shadow:
+        0 0 5px #f01822,
+        0 0 12px #ae080b,
+        0 0 25px rgba(240, 24, 34, 0.6);
+}
+
+/* GLITCH TEXT */
+.glitch-text {
+    color: #ffffff;
+    display: inline-block;
+    transition: 0.3s ease;
+}
+
+.glitch-text:hover {
+    animation: glitchEffect 0.3s steps(2) 2;
+}
+
+@keyframes glitchEffect {
+    0% {
+        transform: translate(0);
+        text-shadow: 2px 0 #f01822;
+    }
+    25% {
+        transform: translate(-2px, 1px);
+        text-shadow: -2px 0 white;
+    }
+    50% {
+        transform: translate(2px, -1px);
+        text-shadow: 2px 0 #f01822;
+    }
+    75% {
+        transform: translate(-1px, 0);
+    }
+    100% {
+        transform: translate(0);
+    }
+}
+
+/* TEXT REVEAL */
+.reveal-text {
+    animation: revealText 0.8s ease both;
+}
+
+@keyframes revealText {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* ANIMATED RED UNDERLINE */
+.section-title {
+    display: inline-block;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.section-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 40%;
+    height: 3px;
+    border-radius: 5px;
+    background: linear-gradient(
+        90deg,
+        #f01822,
+        transparent
+    );
+    transition: width 0.4s ease;
+}
+
+.section-title:hover::after {
+    width: 100%;
+}
+
+/* RED GLOW ON HOVER */
+.hover-glow {
+    transition: 0.3s ease;
+}
+
+.hover-glow:hover {
+    color: #ff3039;
+    text-shadow:
+        0 0 8px rgba(240, 24, 34, 0.7),
+        0 0 20px rgba(240, 24, 34, 0.4);
+}
+
+/* LETTER SPACING ANIMATION */
+.letter-effect {
+    display: inline-block;
+    transition: letter-spacing 0.35s ease,
+                color 0.35s ease;
+}
+
+.letter-effect:hover {
+    letter-spacing: 4px;
+    color: #f01822;
+}
+
+/* BLINKING RED CURSOR */
+.typing-cursor::after {
+    content: "|";
+    color: #f01822;
+    margin-left: 4px;
+    animation: cursorBlink 0.7s infinite;
+}
+
+/* RED TEXT SHADOW */
+.red-shadow {
+    color: #ffffff;
+    text-shadow: 3px 3px 0 #ae080b;
+}
+
+/* PREMIUM HEADING */
+.premium-heading {
+    color: #ffffff;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow:
+        0 2px 0 #555,
+        0 4px 12px rgba(240, 24, 34, 0.35);
+}
+
+/* RED HIGHLIGHT */
+.text-highlight {
+    color: #ffffff;
+    background: linear-gradient(
+        transparent 60%,
+        rgba(240, 24, 34, 0.65) 60%
+    );
+    padding: 0 5px;
+}
+
+/* RED PULSE TEXT */
+.pulse-text {
+    animation: textPulse 2s ease-in-out infinite;
+}
+
+@keyframes textPulse {
+    0%, 100% {
+        text-shadow: 0 0 5px rgba(240, 24, 34, 0.2);
+    }
+    50% {
+        text-shadow:
+            0 0 12px #f01822,
+            0 0 25px rgba(240, 24, 34, 0.5);
+    }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    .typing-effect,
+    .gradient-text,
+    .reveal-text,
+    .pulse-text,
+    .typing-cursor::after {
+        animation: none;
+    }
+
+    .typing-effect {
+        max-width: 100%;
+        border: none;
+    }
+}

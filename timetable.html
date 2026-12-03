@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Planner | Timetable</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <aside class="sidebar glass">
+                          <img src="WhatsApp Image 2026-12-02 at 11.45.03 PM.jpeg" alt="Student Planner Logo" class="logo">
+
+            <nav>
+                <a href="index.html">🏠 Home</a>
+                <a href="tasks.html">📋 Tasks</a>
+                <a href="timetable.html" class="active">
+                    📅 Timetable
+                </a>
+            </nav>
+
+            <button class="logout-btn" onclick="logout()">
+                Logout ↗
+            </button>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar glass">
+                <h2>My Timetable</h2>
+                <span>Organize your study hours</span>
+            </header>
+
+            <section class="content-card glass">
+
+                <h2>Add Study Schedule</h2>
+
+                <form id="scheduleForm" class="task-form">
+
+                    <input type="text" id="subject"
+                        placeholder="Subject name" required>
+
+                    <select id="day" required>
+                        <option value="">Select Day</option>
+                        <option>Monday</option>
+                        <option>Tuesday</option>
+                        <option>Wednesday</option>
+                        <option>Thursday</option>
+                        <option>Friday</option>
+                        <option>Saturday</option>
+                        <option>Sunday</option>
+                    </select>
+
+                    <input type="time" id="startTime" required>
+                    <input type="time" id="endTime" required>
+
+                    <button type="submit" class="btn">
+                        + Add Schedule
+                    </button>
+
+                </form>
+
+            </section>
+
+            <section class="content-card glass">
+                <h2>Weekly Study Schedule</h2>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>Subject</th>
+                                <th>Start</th>
+                                <th>End</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="scheduleList"></tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
